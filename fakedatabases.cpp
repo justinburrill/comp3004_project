@@ -14,6 +14,7 @@ void setupFakeUserDatabase() {
     UserDatabase::add_user(new CustomerUser("Jacob Danny", "Taco man", "Tacoman@fakemail.com", "62 Singleton St"));
 
     UserDatabase::add_user(new CashierStaffUser("Cindy Block", "ACindyDC"));
+    UserDatabase::add_user(new CashierStaffUser("Cash Ear", "LovesBurgers"));
     UserDatabase::add_user(new KitchenStaffUser("Greg Heffley", "WhimpyGuy"));
     UserDatabase::add_user(new KitchenStaffUser("Sarah Sha", "Singerfully"));
     UserDatabase::add_user(new ManagerStaffUser("Man Ajor", "ClintEastwood"));

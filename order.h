@@ -36,7 +36,7 @@ public:
         current_order_id++; // increment for next order
     }
 
-    QString generate_info_text();
+    QString generate_info_text(bool include_status = true);
     float total_cost();
     float subtotal_cost();
     float unpaid_balance();

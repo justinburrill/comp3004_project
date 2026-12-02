@@ -118,10 +118,14 @@ void MainWindow::switch_to_dashboard(UserType type) {
 }
 
 void MainWindow::on_cancel_order_button_clicked() {
-    if (current_active_order != nullptr){
+    if (current_active_order == nullptr) {
+        QMessageBox::information(this, "Cancel Order Error", "No current order to cancel.");
+    }
+    else {
         OrderQueue::cancel_order(current_active_order);
         current_active_order = nullptr;
         generate_customer_dashboard();
+        ui->cancel_order_button->hide();
     }
 }
 

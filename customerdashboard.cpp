@@ -21,8 +21,8 @@ void MainWindow::generate_customer_dashboard() {
             .arg(customer->home_address);
     ui->customer_info->setText(customer_info_txt);
 
-    Order* current_order = OrderQueue::get_current_order_for_customer(customer);
-    if (current_order == nullptr) {
+    current_active_order = OrderQueue::get_current_order_for_customer(customer);
+    if (current_active_order == nullptr) {
         ui->current_order_contents->addWidget(new QLabel("No current order."));
         QPushButton* button = new QPushButton();
         button->setText("View menu");
@@ -30,15 +30,17 @@ void MainWindow::generate_customer_dashboard() {
             switch_to_menu();
         });
         ui->current_order_contents->addWidget(button);
+        ui->cancel_order_button->hide();
     }
     else {
-        ui->current_order_contents->addWidget(new QLabel(current_order->generate_info_text()));
+        ui->current_order_contents->addWidget(new QLabel(current_active_order->generate_info_text()));
+        ui->cancel_order_button->show();
     }
 
     QList<Order*> orders = OrderQueue::get_order_history_for_customer(customer);
 
     if (orders.empty()) {
-        QLabel *empty_label = new QLabel("No orders.", this);
+        QLabel *empty_label = new QLabel("No orders in history.", this);
         ui->order_history_content->addWidget(empty_label);
     }
     else {
@@ -59,7 +61,6 @@ void MainWindow::generate_cart() {
     delete_children(ui->cart_layout);
     if (items_in_cart.size() == 0) {
         ui->cart_layout->addWidget(new QLabel("No items selected."));
-        return;
     }
     for (MenuItem *item_in_cart : items_in_cart) {
         ui->cart_layout->addWidget(new QLabel(item_in_cart->generate_menu_text()));
@@ -71,6 +72,14 @@ void MainWindow::generate_cart() {
         });
         ui->cart_layout->addWidget(button);
     }
+
+    // create temp order object to generate info text
+    CustomerUser *customer = static_cast<CustomerUser*>(current_user);
+    float credit_used = 0.0f;
+    uint points_used = 0;
+    Order temp_order = Order(customer, items_in_cart, OrderType::Online, points_used, credit_used);
+    // set order preview text
+    ui->order_preview_contents->setText(temp_order.generate_info_text(false));
 }
 
 void MainWindow::generate_menu() {

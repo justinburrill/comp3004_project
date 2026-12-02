@@ -20,13 +20,23 @@ QString orderstatus_to_str(OrderStatus type) {
     return status_names[i];
 }
 
-QString Order::generate_info_text() {
-    QString out = QString("%5 Order by %1 (ID %2) %3 items: %4")
+QString Order::generate_info_text(bool include_status) {
+    QString out;
+    if (include_status) {
+        out = QString("%5 Order by %1 (ID %2) %3 items: %4")
             .arg(customer->name)
             .arg(order_id)
             .arg(menu_items.size())
             .arg(orderstatus_to_str(status))
             .arg(ordertype_to_str(type));
+    }
+    else {
+        out = QString("%5 Order by %1 (ID %2) %3 items")
+            .arg(customer->name)
+            .arg(order_id)
+            .arg(menu_items.size())
+            .arg(ordertype_to_str(type));
+    }
     for (MenuItem* item : menu_items) {
         out += QString("\n  %1 (%2)").arg(item->name).arg(item->price);
     }
