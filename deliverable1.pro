@@ -1,4 +1,4 @@
-QT       += core gui
+QT       += core gui sql
 
 greaterThan(QT_MAJOR_VERSION, 4): QT += widgets
 
@@ -18,6 +18,7 @@ SOURCES += \
     menuitem.cpp \
     order.cpp \
     orderqueue.cpp \
+    realdatabase.cpp \
     user.cpp \
     widget_helpers.cpp
 
@@ -28,11 +29,18 @@ HEADERS += \
     menuitem.h \
     order.h \
     orderqueue.h \
+    realdatabase.h \
     user.h \
     widget_helpers.h
 
 FORMS += \
     mainwindow.ui
+
+# Copies dragonEndPOS.sqlite3
+copydb.commands = test -f $$OUT_PWD/dragonEndPOS.sqlite3 \ || cp $$PWD/dragonEndPOS.sqlite3 $$OUT_PWD/
+QMAKE_EXTRA_TARGETS += copydb
+PRE_TARGETDEPS += copydb
+
 
 # Default rules for deployment.
 qnx: target.path = /tmp/$${TARGET}/bin
