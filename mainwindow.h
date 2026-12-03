@@ -26,12 +26,17 @@ private slots:
     void on_submit_order_button_clicked();
     void on_back_button_clicked();
     void on_cancel_order_button_clicked();
+    void on_point_usage_entry_editingFinished();
+    void on_credit_usage_entry_editingFinished();
 
 private:
     Ui::MainWindow *ui;
+    // The user who is signed in
     User* current_user = nullptr;
-    QList<MenuItem*> items_in_cart = QList<MenuItem*>();
+    // The current user's active submitted order
     Order* current_active_order = nullptr;
+    // The order being constructed in the cart
+    Order temp_order;
 
     void switch_to_dashboard(UserType type);
     void reset();
@@ -43,5 +48,6 @@ private:
     void generate_kitchen_dashboard();
     void generate_menu();
     void generate_cart();
+    void generate_order_preview();
 };
 #endif // MAINWINDOW_H

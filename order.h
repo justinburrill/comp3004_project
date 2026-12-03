@@ -37,11 +37,31 @@ public:
         current_order_id++; // increment for next order
     }
 
+    // copy constructor
+    Order(const Order& order)
+        : order_id(current_order_id),
+          customer(order.customer),
+          menu_items(order.menu_items),
+          type(order.type),
+          status(order.status),
+          loyalty_points_used(order.loyalty_points_used),
+          credit_used(order.credit_used)
+    {
+        current_order_id++;
+    }
+
     QString generate_info_text(bool include_status = true);
-    float total_cost();
     float subtotal_cost();
+    // after taxes
+    float total_cost();
+    // total after loyalty points and credit are applied
     float unpaid_balance();
     uint loyalty_points_earned_from_order();
+    // reset values to default (for building order in menu)
+    void reset();
+    // most amount of credits/loyalty points that can be applied to an order
+    float max_credit_to_apply();
+    uint max_loyalty_points_to_apply();
 };
 
 

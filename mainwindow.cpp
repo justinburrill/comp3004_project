@@ -12,6 +12,7 @@
 MainWindow::MainWindow(QWidget *parent)
     : QMainWindow(parent)
     , ui(new Ui::MainWindow)
+    , temp_order(nullptr, QList<MenuItem*>(), OrderType::Online, 0, 0.0f)
 {
     ui->setupUi(this);
     ui->stackedWidget->setCurrentIndex(0); // start on login page
@@ -24,6 +25,7 @@ MainWindow::~MainWindow()
     delete ui;
 }
 
+// for logging in
 void MainWindow::on_enter_button_clicked() {
     QString entered_name = ui->username_entry->text().trimmed();
     User* found_user = UserDatabaseInterface::find_user(entered_name);
@@ -42,24 +44,12 @@ void MainWindow::on_back_button_clicked() {
     switch_to_customer_dashboard();
 }
 
-void MainWindow::on_submit_order_button_clicked() {
-    if (items_in_cart.size() == 0) {
-        QMessageBox::information(this, "Order Error", "Empty cart, try again.");
-        return;
-    }
-    CustomerUser* customer = static_cast<CustomerUser*>(current_user);
-    Order* order = new Order(customer, items_in_cart, OrderType::InPerson);
-    items_in_cart.clear();
-    OrderQueue::new_order(order);
-    ui->back_button->hide();
-    switch_to_customer_dashboard();
-}
-
 void MainWindow::reset() {
     ui->stackedWidget->setCurrentIndex(0);
     ui->username_entry->clear();
     ui->exit_button->hide();
     ui->back_button->hide();
+    temp_order.reset();
     current_user = nullptr;
 }
 
@@ -69,7 +59,8 @@ void MainWindow::on_exit_button_clicked() {
 
 void MainWindow::on_complete_order_button_clicked(){
     Order* finished_order = OrderQueue::pop_first_order();
-    finished_order->customer->loyalty_points_balance += finished_order->loyalty_points_earned_from_order();
+    uint points_earned = finished_order->loyalty_points_earned_from_order();
+    finished_order->customer->edit_loyalty_points(points_earned);
     if (finished_order != nullptr) {
         generate_kitchen_dashboard();
     }
@@ -115,18 +106,6 @@ void MainWindow::switch_to_dashboard(UserType type) {
             break;
     }
 
-}
-
-void MainWindow::on_cancel_order_button_clicked() {
-    if (current_active_order == nullptr) {
-        QMessageBox::information(this, "Cancel Order Error", "No current order to cancel.");
-    }
-    else {
-        OrderQueue::cancel_order(current_active_order);
-        current_active_order = nullptr;
-        generate_customer_dashboard();
-        ui->cancel_order_button->hide();
-    }
 }
 
 void MainWindow::switch_to_customer_dashboard() {

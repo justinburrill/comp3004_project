@@ -337,11 +337,83 @@
               <x>10</x>
               <y>20</y>
               <width>361</width>
-              <height>221</height>
+              <height>211</height>
              </rect>
             </property>
             <property name="text">
              <string>order_preview_contents</string>
+            </property>
+           </widget>
+           <widget class="QLineEdit" name="credit_usage_entry">
+            <property name="geometry">
+             <rect>
+              <x>270</x>
+              <y>230</y>
+              <width>91</width>
+              <height>20</height>
+             </rect>
+            </property>
+            <property name="font">
+             <font>
+              <pointsize>8</pointsize>
+             </font>
+            </property>
+            <property name="placeholderText">
+             <string>0.0</string>
+            </property>
+           </widget>
+           <widget class="QLineEdit" name="point_usage_entry">
+            <property name="geometry">
+             <rect>
+              <x>79</x>
+              <y>230</y>
+              <width>91</width>
+              <height>20</height>
+             </rect>
+            </property>
+            <property name="font">
+             <font>
+              <pointsize>8</pointsize>
+             </font>
+            </property>
+            <property name="placeholderText">
+             <string>0</string>
+            </property>
+           </widget>
+           <widget class="QLabel" name="point_usage_label">
+            <property name="geometry">
+             <rect>
+              <x>10</x>
+              <y>230</y>
+              <width>71</width>
+              <height>21</height>
+             </rect>
+            </property>
+            <property name="font">
+             <font>
+              <pointsize>8</pointsize>
+             </font>
+            </property>
+            <property name="text">
+             <string>Points used:</string>
+            </property>
+           </widget>
+           <widget class="QLabel" name="credit_usage_label">
+            <property name="geometry">
+             <rect>
+              <x>190</x>
+              <y>230</y>
+              <width>71</width>
+              <height>21</height>
+             </rect>
+            </property>
+            <property name="font">
+             <font>
+              <pointsize>8</pointsize>
+             </font>
+            </property>
+            <property name="text">
+             <string>Credits used:</string>
             </property>
            </widget>
           </widget>

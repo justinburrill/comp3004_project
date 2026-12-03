@@ -30,6 +30,12 @@ Order* OrderQueue::get_current_order_for_customer(CustomerUser* customer) {
             return order;
         }
     }
+    // completed but not picked up yet
+    for (Order *order : get_order_history_for_customer(customer)) {
+        if (order->status == OrderStatus::Completed) {
+            return order;
+        }
+    }
     return nullptr;
 }
 

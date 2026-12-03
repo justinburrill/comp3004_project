@@ -22,17 +22,18 @@ QString orderstatus_to_str(OrderStatus type) {
 
 QString Order::generate_info_text(bool include_status) {
     QString out;
+    QString name = customer ==  nullptr ? "NO USER" : customer->name;
     if (include_status) {
         out = QString("%5 Order by %1 (ID %2) %3 items: %4")
-            .arg(customer->name)
+            .arg(name)
             .arg(order_id)
             .arg(menu_items.size())
             .arg(orderstatus_to_str(status))
             .arg(ordertype_to_str(type));
     }
     else {
-        out = QString("%5 Order by %1 (ID %2) %3 items")
-            .arg(customer->name)
+        out = QString("%4 Order by %1 (ID %2) %3 items")
+            .arg(name)
             .arg(order_id)
             .arg(menu_items.size())
             .arg(ordertype_to_str(type));
@@ -77,4 +78,20 @@ uint Order::loyalty_points_earned_from_order() {
 
 QString format_float(float cost) {
     return QString::asprintf("%.2f", cost);
+}
+
+void Order::reset() {
+    customer = nullptr;
+    loyalty_points_used = 0;
+    credit_used = 0;
+    status = OrderStatus::InProgress;
+    menu_items.clear();
+}
+
+float Order::max_credit_to_apply() {
+    return 0.5f * subtotal_cost();
+}
+
+uint Order::max_loyalty_points_to_apply() {
+    return 0.5 * subtotal_cost();
 }
