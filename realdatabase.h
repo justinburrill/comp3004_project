@@ -3,6 +3,7 @@
 
 #include "menuitem.h"
 #include "user.h"
+#include "order.h"
 #include <QList>
 #include <QMap>
 #include <QSqlDatabase>

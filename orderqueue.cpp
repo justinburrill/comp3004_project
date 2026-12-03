@@ -39,6 +39,22 @@ Order* OrderQueue::get_current_order_for_customer(CustomerUser* customer) {
     return nullptr;
 }
 
+QList<Order*>OrderQueue::get_ready_for_pickup_orders(){
+    QList<Order*> ready;
+    for (Order* order : order_queue){
+        if (order!= nullptr && order->status == OrderStatus::Completed){
+            ready.append(order);
+        }
+    }
+    for (Order* order: order_history){
+        if (order != nullptr && order->status == OrderStatus::Completed){
+            ready.append(order);
+        }
+    }
+    return ready;
+}
+
+
 QList<Order*> OrderQueue::get_order_history_for_customer(CustomerUser* customer) {
     QList<Order*> out = QList<Order*>();
     for (Order *order : get_order_history()) {

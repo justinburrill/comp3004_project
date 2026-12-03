@@ -43,8 +43,10 @@ private:
     void switch_to_customer_dashboard();
     void switch_to_kitchen_dashboard();
     void switch_to_menu();
+    void switch_to_cashier_dashboard();
 
     void generate_customer_dashboard();
+    void generate_cashier_dashboard();
     void generate_kitchen_dashboard();
     void generate_menu();
     void generate_cart();
