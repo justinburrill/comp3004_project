@@ -24,7 +24,7 @@
      </rect>
     </property>
     <property name="currentIndex">
-     <number>3</number>
+     <number>6</number>
     </property>
     <widget class="QWidget" name="login_page">
      <widget class="QLabel" name="username_entry_label">
@@ -32,12 +32,12 @@
        <rect>
         <x>290</x>
         <y>200</y>
-        <width>131</width>
+        <width>141</width>
         <height>17</height>
        </rect>
       </property>
       <property name="text">
-       <string>Username or Name</string>
+       <string>Username or Name:</string>
       </property>
      </widget>
      <widget class="QPushButton" name="enter_button">
@@ -105,18 +105,27 @@
         <layout class="QHBoxLayout" name="upper_area">
          <item>
           <widget class="QFrame" name="current_order_frame">
+           <property name="frameShape">
+            <enum>QFrame::StyledPanel</enum>
+           </property>
+           <property name="frameShadow">
+            <enum>QFrame::Raised</enum>
+           </property>
+           <property name="lineWidth">
+            <number>2</number>
+           </property>
            <widget class="QWidget" name="verticalLayoutWidget">
             <property name="geometry">
              <rect>
               <x>9</x>
               <y>19</y>
               <width>371</width>
-              <height>241</height>
+              <height>211</height>
              </rect>
             </property>
             <layout class="QVBoxLayout" name="current_order_contents"/>
            </widget>
-           <widget class="QLabel" name="label">
+           <widget class="QLabel" name="current_order_frame_label">
             <property name="geometry">
              <rect>
               <x>10</x>
@@ -129,13 +138,58 @@
              <string>Current Order:</string>
             </property>
            </widget>
+           <widget class="QPushButton" name="cancel_order_button">
+            <property name="geometry">
+             <rect>
+              <x>10</x>
+              <y>240</y>
+              <width>111</width>
+              <height>21</height>
+             </rect>
+            </property>
+            <property name="text">
+             <string>Cancel Order</string>
+            </property>
+           </widget>
           </widget>
          </item>
          <item>
-          <widget class="QLabel" name="customer_info">
-           <property name="text">
-            <string>customer info</string>
+          <widget class="QFrame" name="customer_info_frame">
+           <property name="frameShape">
+            <enum>QFrame::StyledPanel</enum>
            </property>
+           <property name="frameShadow">
+            <enum>QFrame::Raised</enum>
+           </property>
+           <property name="lineWidth">
+            <number>2</number>
+           </property>
+           <widget class="QLabel" name="customer_info">
+            <property name="geometry">
+             <rect>
+              <x>30</x>
+              <y>40</y>
+              <width>291</width>
+              <height>211</height>
+             </rect>
+            </property>
+            <property name="text">
+             <string>customer info</string>
+            </property>
+           </widget>
+           <widget class="QLabel" name="customer_info_frame_label">
+            <property name="geometry">
+             <rect>
+              <x>10</x>
+              <y>0</y>
+              <width>121</width>
+              <height>17</height>
+             </rect>
+            </property>
+            <property name="text">
+             <string>Customer Info:</string>
+            </property>
+           </widget>
           </widget>
          </item>
         </layout>
@@ -234,7 +288,50 @@
       </property>
       <layout class="QHBoxLayout" name="menu_horizontal_layout">
        <item>
-        <layout class="QVBoxLayout" name="cart_layout"/>
+        <layout class="QVBoxLayout" name="menu_left_side_layout">
+         <item>
+          <widget class="QFrame" name="order_preview_frame">
+           <property name="frameShape">
+            <enum>QFrame::StyledPanel</enum>
+           </property>
+           <property name="frameShadow">
+            <enum>QFrame::Raised</enum>
+           </property>
+           <property name="lineWidth">
+            <number>2</number>
+           </property>
+           <widget class="QLabel" name="order_preview_label">
+            <property name="geometry">
+             <rect>
+              <x>10</x>
+              <y>0</y>
+              <width>121</width>
+              <height>17</height>
+             </rect>
+            </property>
+            <property name="text">
+             <string>Order preview:</string>
+            </property>
+           </widget>
+           <widget class="QLabel" name="order_preview_contents">
+            <property name="geometry">
+             <rect>
+              <x>10</x>
+              <y>20</y>
+              <width>361</width>
+              <height>221</height>
+             </rect>
+            </property>
+            <property name="text">
+             <string>order_preview_contents</string>
+            </property>
+           </widget>
+          </widget>
+         </item>
+         <item>
+          <layout class="QVBoxLayout" name="cart_layout"/>
+         </item>
+        </layout>
        </item>
        <item>
         <layout class="QVBoxLayout" name="available_menu_item_layout"/>

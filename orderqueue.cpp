@@ -44,8 +44,12 @@ QList<Order*> OrderQueue::get_order_history_for_customer(CustomerUser* customer)
 }
 
 void OrderQueue::cancel_order(Order* target_order) {
+    if (target_order == nullptr) {
+        return;
+    }
+    target_order->status = OrderStatus::Cancelled;
     int index = order_queue.indexOf(target_order);
-    if (index != -1){
+    if (index != -1) {
         Order* order = order_queue.takeAt(index);
         order_history.append(order);
      }
