@@ -41,12 +41,14 @@ void MainWindow::generate_customer_dashboard() {
 
     if (orders.empty()) {
         QLabel *empty_label = new QLabel("No orders in history.", this);
-        ui->order_history_content->addWidget(empty_label);
+        //FIX!!!!!!
+        //ui->order_history_content->addWidget(empty_label);
     }
     else {
         for (Order *order : orders) {
             QLabel *order_label = new QLabel(order->generate_info_text(), this);
-            ui->order_history_content->addWidget(order_label);
+            //FIX!!!!!
+            //ui->order_history_content->addWidget(order_label);
         }
     }
 }

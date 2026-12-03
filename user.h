@@ -27,7 +27,7 @@ class CustomerUser : public User {
 private:
     static uint current_loyalty_points_id; // auto-increment
 public:
-
+    friend class RealDatabase;
     QString email;
     QString home_address;
     uint loyalty_points_id;
@@ -50,7 +50,7 @@ private:
     static uint current_staff_id; // auto-increment
 public:
     uint staff_id;
-
+    friend class RealDatabase;
     StaffUser(QString name, QString username) : User(name, username), staff_id(current_staff_id) {
         // increment for next staff member
         current_staff_id++;

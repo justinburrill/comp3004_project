@@ -2,7 +2,7 @@
 #include "user.h"
 #include "ingredients.h"
 #include "menuitem.h"
-#include "fakedatabases.h"
+#include "realdatabase.h"
 #include "order.h"
 #include "orderqueue.h"
 
@@ -21,14 +21,18 @@ QList<Order*> OrderQueue::order_queue = QList<Order*>();
 QList<Order*> OrderQueue::order_history = QList<Order*>();
 
 void cleanup() {
-    cleanupFakeDatabases();
     OrderQueue::cleanup();
+    if (QSqlDatabase::contains("dragon_db")){
+        QSqlDatabase::database("dragon_db").close();
+    }
 }
 
 int main(int argc, char *argv[])
 {
     QApplication a(argc, argv);
-    setupFakeDatabases();
+    if (!RealDatabase::init("dragonEndPOS.sqlite3") || !RealDatabase::loadAll()){
+        return -1;
+    }
     MainWindow w;
     w.show();
     auto rc = a.exec();

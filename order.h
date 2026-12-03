@@ -22,6 +22,7 @@ private:
     static uint current_order_id;
 
 public:
+    friend class RealDatabase;
     uint order_id;
     CustomerUser* customer;
     QList<MenuItem*> menu_items;

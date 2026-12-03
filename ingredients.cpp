@@ -1,7 +1,7 @@
 #include <qstring.h>
 #include <qmap.h>
 #include "ingredients.h"
-#include "fakedatabases.h"
+#include "realdatabase.h"
 
 uint IngredientDatabaseInterface::get_count(QString ingredient_name) {
     return IngredientDatabase::ingredients.value(ingredient_name, 0);
