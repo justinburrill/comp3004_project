@@ -21,10 +21,11 @@ Name: Jacob Danny, Username: Taco man, Email: Tacoman@fakemail.com, Street 62 Si
 
 Cashier:
 Name: Cindy Block, Username: ACindyDC
+Name: Cash Ear, Username: LovesBurgers
 
 Kitchen Staff:
 Name:Greg Heffley, Username: WhimpyGuy
-Name: Sarah Sha, Username: Singerfully
+Name: Alex Rivera, Username: ARiverACash
 
 Manager:
 Name: Man Ajor, Username: ClintEastwood
