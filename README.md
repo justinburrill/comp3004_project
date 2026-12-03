@@ -17,7 +17,6 @@ Name: George Johnson, Username: Georson, Email:  georgio@fakemail.com, Street 22
 Name: Bob Pa, Username: Patroly, Email: bensin023@fakemail.com, Street 321 Biltmore Cres
 Name: Clent Clark, Username: CCerk, Email: sharkattack@fakemail.com, Street 10 Seawater St
 Name: Brandon Bark, Username: MR Bark, Email: treesman@fakemail.com, Street 192 Oak St
-Name: Jacob Danny, Username: Taco man, Email: Tacoman@fakemail.com, Street 62 Singleton St
 
 Cashier:
 Name: Cindy Block, Username: ACindyDC
