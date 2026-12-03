@@ -43,6 +43,9 @@ public:
     UserType get_type() const {
         return UserType::Customer;
     }
+
+    void edit_loyalty_points(int amount);
+    void edit_credit(float amount);
 };
 
 class StaffUser : public User {

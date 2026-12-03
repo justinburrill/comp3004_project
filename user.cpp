@@ -26,3 +26,14 @@ User* UserDatabaseInterface::find_user(const uint loyalty_points_id) {
 QList<User*> UserDatabaseInterface::get_users() {
     return UserDatabase::users;
 }
+
+
+void CustomerUser::edit_loyalty_points(int amount) {
+    // TODO: fix to work with SQL
+    loyalty_points_balance += amount;
+}
+
+void CustomerUser::edit_credit(float amount) {
+    // TODO: fix to work with SQL
+    credit_balance += amount;
+}
