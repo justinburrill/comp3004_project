@@ -25,6 +25,7 @@ public:
 
 class CustomerUser : public User {
 private:
+    // TODO: should be auto incremented by the SQL database, shouldn't be handled here
     static uint current_loyalty_points_id; // auto-increment
 public:
     friend class RealDatabase;
@@ -35,9 +36,13 @@ public:
     float credit_balance;
 
     CustomerUser(QString name, QString username, QString email, QString home_address, uint loyalty_points_balance = 0, float credit_balance = 0.0f)
-        : User(name, username), email(email), home_address(home_address), loyalty_points_id(current_loyalty_points_id), loyalty_points_balance(loyalty_points_balance), credit_balance(credit_balance)  {
-        // increment for next customer
-        current_loyalty_points_id++;
+        : User(name, username),
+          email(email), home_address(home_address),
+          loyalty_points_id(current_loyalty_points_id),
+          loyalty_points_balance(loyalty_points_balance),
+          credit_balance(credit_balance)
+    {
+        current_loyalty_points_id++; // increment for next customer
     }
 
     UserType get_type() const {
