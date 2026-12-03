@@ -15,8 +15,6 @@ QString ordertype_to_str(OrderType type);
 
 QString orderstatus_to_str(OrderStatus type);
 
-QString format_float(float cost);
-
 class Order {
 private:
     static uint current_order_id;
@@ -55,12 +53,11 @@ public:
     // after taxes
     float total_cost();
     // total after loyalty points and credit are applied
-    float unpaid_balance();
+    float remaining_cost();
     uint loyalty_points_earned_from_order();
     // reset values to default (for building order in menu)
     void reset();
-    // most amount of credits/loyalty points that can be applied to an order
-    float max_credit_to_apply();
+    // most amount of loyalty points that can be applied to an order
     uint max_loyalty_points_to_apply();
 };
 

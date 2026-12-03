@@ -4,6 +4,7 @@
 #include "order.h"
 #include "orderqueue.h"
 #include "widget_helpers.h"
+#include "math.h"
 
 #include <QMessageBox>
 #include <QLabel>
@@ -17,7 +18,7 @@ void MainWindow::generate_customer_dashboard() {
             .arg(customer->username)
             .arg(customer->loyalty_points_id)
             .arg(customer->loyalty_points_balance)
-            .arg(customer->credit_balance)
+            .arg(format_float(customer->credit_balance))
             .arg(customer->email)
             .arg(customer->home_address);
     ui->customer_info->setText(customer_info_txt);
@@ -84,6 +85,11 @@ void MainWindow::generate_cart() {
 
 void MainWindow::generate_order_preview() {
     ui->order_preview_contents->setText(temp_order.generate_info_text(false));
+    QString balance_txt = QString("Points available: %1    Credit available: %2")
+            .arg(temp_order.customer->loyalty_points_balance)
+            .arg(format_float(temp_order.customer->credit_balance));
+    ui->current_balances_label->setText(balance_txt);
+    fix_balance_entries();
 }
 
 void MainWindow::generate_menu() {
@@ -112,40 +118,10 @@ void MainWindow::generate_menu() {
 }
 
 void MainWindow::on_point_usage_entry_editingFinished() {
-    qDebug("Edited point usage");
-    QString text = ui->point_usage_entry->text();
-    uint value;
-    if (text.size() == 0) {
-        value = 0; // default
-    }
-    else {
-        bool ok;
-        value = text.toUInt(&ok);
-        if (!ok) {
-            QMessageBox::information(this, "Payment Error", "Need to provide valid uint for loyalty points used.");
-            return;
-        }
-    }
-    temp_order.loyalty_points_used = value;
     generate_order_preview();
 }
 
 void MainWindow::on_credit_usage_entry_editingFinished() {
-    qDebug("Edited credit usage");
-    QString text = ui->credit_usage_entry->text();
-    float value;
-    if (text.size() == 0) {
-        value = 0.0f; // default
-    }
-    else {
-        bool ok;
-        value = text.toFloat(&ok);
-        if (!ok) {
-            QMessageBox::information(this, "Payment Error", "Need to provide valid float for account credit used.");
-            return;
-        }
-    }
-    temp_order.credit_used = value;
     generate_order_preview();
 }
 
@@ -154,8 +130,17 @@ void MainWindow::on_cancel_order_button_clicked() {
         QMessageBox::information(this, "Cancel Order Error", "No current order to cancel.");
     }
     else {
-        float credit_earned = current_active_order->total_cost();
-        current_active_order->customer->edit_credit(credit_earned);
+        CustomerUser *customer = current_active_order->customer;
+        float amt_paid = current_active_order->remaining_cost(); // amount left, not credit or points
+        customer->edit_credit(current_active_order->credit_used + amt_paid);
+        customer->edit_loyalty_points(current_active_order->loyalty_points_used);
+        if (current_active_order->status == OrderStatus::InProgress) {
+            // EXCLUDED: return ingredients to inventory
+        }
+        // the total of in-progress orders is given to the user as account credit
+        // the credit/loyalty points spent on completed (not picked up) orders is refunded to the account
+        // picked up orders can't be cancelled
+
         OrderQueue::cancel_order(current_active_order);
         current_active_order = nullptr;
         generate_customer_dashboard();
@@ -168,9 +153,56 @@ void MainWindow::on_submit_order_button_clicked() {
         QMessageBox::information(this, "Order Error", "Empty cart, try again.");
         return;
     }
+    // spend loyalty points
+    temp_order.customer->edit_credit(-temp_order.credit_used);
+    temp_order.customer->edit_loyalty_points(-temp_order.loyalty_points_used);
     OrderQueue::new_order(new Order(temp_order));
     temp_order.reset();
     temp_order.customer = static_cast<CustomerUser*>(current_user);
     ui->back_button->hide();
     switch_to_customer_dashboard();
+}
+
+// clamp values to max/min and check for errorss
+void MainWindow::fix_balance_entries() {
+
+    // credit
+    {
+        QString text = ui->credit_usage_entry->text();
+        bool ok;
+        float value = text.toFloat(&ok);
+        if (text.size() == 0) {
+            value = 0; // default
+        }
+        else if (ok) {
+            value = clamp(value, 0, temp_order.customer->credit_balance);
+            ui->credit_usage_entry->setText(QString("%1").arg(format_float(value)));
+        }
+        else {
+            QMessageBox::information(this, "Payment Error", "Need to provide valid float for account credit used.");
+            return;
+        }
+        temp_order.credit_used = value;
+    }
+
+    // loyalty
+    {
+        QString text = ui->point_usage_entry->text();
+        uint value;
+        bool ok;
+        value = text.toUInt(&ok);
+        if (text.size() == 0) {
+            value = 0; // default
+        }
+        else if (ok) {
+            int max_amt = min(temp_order.max_loyalty_points_to_apply(), temp_order.customer->loyalty_points_balance);
+            value = clamp(value, 0, max_amt);
+            ui->point_usage_entry->setText(QString("%1").arg(value));
+        }
+        else {
+            QMessageBox::information(this, "Payment Error", "Need to provide valid uint for loyalty points used.");
+            return;
+        }
+        temp_order.loyalty_points_used = value;
+    }
 }

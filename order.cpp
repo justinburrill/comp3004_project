@@ -1,5 +1,6 @@
 #include "order.h"
 #include "menuitem.h"
+#include "math.h"
 
 QString ordertype_to_str(OrderType type) {
     static const QString type_names[] = {
@@ -45,7 +46,7 @@ QString Order::generate_info_text(bool include_status) {
             .arg(format_float(subtotal_cost()))
             .arg(format_float(total_cost()))
             .arg(loyalty_points_used)
-            .arg(credit_used);
+            .arg(format_float(credit_used));
     return out;
 }
 
@@ -61,7 +62,7 @@ float Order::subtotal_cost() {
     return total;
 }
 
-float Order::unpaid_balance() {
+float Order::remaining_cost() {
     float total = total_cost();
     total -= loyalty_points_used; // 1 point = $1
     total -= credit_used;
@@ -76,20 +77,12 @@ uint Order::loyalty_points_earned_from_order() {
     return points_earned;
 }
 
-QString format_float(float cost) {
-    return QString::asprintf("%.2f", cost);
-}
-
 void Order::reset() {
     customer = nullptr;
     loyalty_points_used = 0;
     credit_used = 0;
     status = OrderStatus::InProgress;
     menu_items.clear();
-}
-
-float Order::max_credit_to_apply() {
-    return 0.5f * subtotal_cost();
 }
 
 uint Order::max_loyalty_points_to_apply() {

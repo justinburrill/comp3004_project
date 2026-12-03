@@ -59,6 +59,7 @@ void MainWindow::on_exit_button_clicked() {
 
 void MainWindow::on_complete_order_button_clicked(){
     Order* finished_order = OrderQueue::pop_first_order();
+    // "Earned loyalty points are credited when the order reaches the Completed state."
     uint points_earned = finished_order->loyalty_points_earned_from_order();
     finished_order->customer->edit_loyalty_points(points_earned);
     if (finished_order != nullptr) {

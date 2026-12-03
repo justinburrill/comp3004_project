@@ -15,6 +15,7 @@ SOURCES += \
     kitchendashboard.cpp \
     main.cpp \
     mainwindow.cpp \
+    math.cpp \
     menuitem.cpp \
     order.cpp \
     orderqueue.cpp \
@@ -26,6 +27,7 @@ HEADERS += \
     fakedatabases.h \
     ingredients.h \
     mainwindow.h \
+    math.h \
     menuitem.h \
     order.h \
     orderqueue.h \

@@ -51,5 +51,6 @@ private:
     void generate_menu();
     void generate_cart();
     void generate_order_preview();
+    void fix_balance_entries();
 };
 #endif // MAINWINDOW_H
