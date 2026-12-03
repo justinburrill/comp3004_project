@@ -114,29 +114,6 @@ void MainWindow::switch_to_cashier_dashboard(){
     generate_cashier_dashboard();
 }
 
-void MainWindow::generate_cashier_dashboard() {
-    delete_children(ui->cashier_orders_layout);
-
-    QList<Order*> ready_orders = OrderQueue::get_ready_for_pickup_orders();
-    if (ready_orders.isEmpty()) {
-        ui->cashier_orders_layout->addWidget(new QLabel("No orders ready for pickup.", this));
-        return;
-    }
-
-    for (Order* order : ready_orders) {
-        QLabel* order_label = new QLabel(order->generate_info_text(true), this);
-        ui->cashier_orders_layout->addWidget(order_label);
-
-        QPushButton* pickup_button = new QPushButton("Mark as Picked Up", this);
-        connect(pickup_button, &QPushButton::clicked, this, [this, order]() {
-            order->status = OrderStatus::PickedUp;
-            //TODO: database update status to pickedup
-            generate_cashier_dashboard();
-        });
-        ui->cashier_orders_layout->addWidget(pickup_button);
-    }
-}
-
 void MainWindow::switch_to_customer_dashboard() {
     ui->stackedWidget->setCurrentIndex(2);
     generate_customer_dashboard();
