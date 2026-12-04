@@ -28,9 +28,20 @@ MainWindow::~MainWindow()
 // for logging in
 void MainWindow::on_enter_button_clicked() {
     QString entered_name = ui->username_entry->text().trimmed();
-    User* found_user = UserDatabaseInterface::find_user(entered_name);
+    bool ok;
+    uint parsed_int = entered_name.toUInt(&ok);
+    User* found_user;
+    QString errmsg = QString("User \"%1\" not found").arg(entered_name);
+    if (ok) // int entered
+    {
+        found_user = UserDatabaseInterface::find_user(parsed_int);
+        errmsg = QString("User with id %1 not found").arg(entered_name);
+    }
+    else {
+        found_user = UserDatabaseInterface::find_user(entered_name);
+        errmsg = QString("User \"%1\" not found").arg(entered_name);
+    }
     if (found_user == nullptr) { // user not found
-        QString errmsg = QString("User \"%1\" not found").arg(entered_name);
         QMessageBox::information(this, "Login Error", errmsg);
     }
     else { // user found

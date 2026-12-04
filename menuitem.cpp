@@ -36,6 +36,10 @@ QString MenuItem::generate_menu_text() {
     return QString("%1 %2").arg(name, 30).arg(price);
 }
 
+QString MenuItem::generate_ingredient_list() {
+    QString out;
+}
+
 bool MenuItem::is_sold_out() {
     return !IngredientDatabaseInterface::have_enough(ingredients);
 }

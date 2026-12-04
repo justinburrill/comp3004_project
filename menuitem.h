@@ -19,6 +19,7 @@ public:
     {}
 
     QString generate_menu_text();
+    QString generate_ingredient_list();
     bool is_sold_out();
 };
 

@@ -10,14 +10,10 @@ User* UserDatabaseInterface::find_user(const QStringView name) {
     return nullptr;
 }
 
-User* UserDatabaseInterface::find_user(const uint loyalty_points_id) {
+User* UserDatabaseInterface::find_user(const uint id) {
     for (User *u : UserDatabase::users) {
-        CustomerUser* user = dynamic_cast<CustomerUser*>(u);
-        if (user == nullptr) { continue; }
-        else {
-            if (user->loyalty_points_id == loyalty_points_id) {
-                return u;
-            }
+        if (u->id == id) {
+            return u;
         }
     }
     return nullptr;

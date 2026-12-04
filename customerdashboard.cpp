@@ -140,6 +140,10 @@ void MainWindow::on_cancel_order_button_clicked() {
         if (current_active_order->status == OrderStatus::InProgress) {
             // EXCLUDED: return ingredients to inventory
         }
+        else if (current_active_order->status == OrderStatus::Completed) {
+            // "Any loyalty points earned from the cancelled order are removed from the customer's loyalty points balance."
+            customer->edit_loyalty_points(-current_active_order->loyalty_points_earned_from_order());
+        }
         // the total of in-progress orders is given to the user as account credit
         // the credit/loyalty points spent on completed (not picked up) orders is refunded to the account
         // picked up orders can't be cancelled
@@ -156,6 +160,7 @@ void MainWindow::on_submit_order_button_clicked() {
         QMessageBox::information(this, "Order Error", "Empty cart, try again.");
         return;
     }
+    fix_balance_entries();
     // spend loyalty points
     temp_order.customer->edit_credit(-temp_order.credit_used);
     temp_order.customer->edit_loyalty_points(-temp_order.loyalty_points_used);
