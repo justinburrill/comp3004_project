@@ -8,11 +8,6 @@
 
 #include <QApplication>
 
-// set defaults
-uint StaffUser::current_staff_id = 0;
-uint CustomerUser::current_loyalty_points_id = 0;
-uint Order::current_order_id = 0;
-
 // setup in-memory databases
 QList<User*> UserDatabase::users = QList<User*>();
 QList<MenuItem*> MenuDatabase::menu_items = QList<MenuItem*>();
@@ -22,7 +17,7 @@ QList<Order*> OrderQueue::order_history = QList<Order*>();
 
 void cleanup() {
     OrderQueue::cleanup();
-    if (QSqlDatabase::contains("dragon_db")){
+    if (QSqlDatabase::contains("dragon_db")) {
         QSqlDatabase::database("dragon_db").close();
     }
 }

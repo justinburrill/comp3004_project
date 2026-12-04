@@ -33,12 +33,16 @@ public:
     static bool init(const QString& dbPath = "dragonEndPOS.sqlite3");
     static QSqlDatabase database();
 
-    //loaders
+    // loaders
     static bool loadAll();
     static bool loadUsers();
     static bool loadIngredients();
     static bool loadMenuItems();
     static bool loadOrders();
+
+    // store data in database
+    static bool storeOrder(Order* order);
+    static bool updateOrderStatus(uint id, OrderStatus status);
 };
 
 #endif // REALDATABASE_H

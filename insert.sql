@@ -1,18 +1,18 @@
 PRAGMA foreign_keys = ON;
 BEGIN TRANSACTION;
 
-INSERT INTO users (id, name, username, user_type, loyalty_points_id, email, home_address, loyalty_points_balance, credit_balance, staff_id) VALUES
-(1, 'Jane Doe',  'JDeey',  'Customer',  1001, 'janedoe@fakemail.com',  '123 Sesame St',  10, 0.0, NULL),
-(2, 'George Johnson',   'Georson',  'Customer',  1002,  'georgio@fakemail.com',  '223 Rock Ave',  8, 5.0, NULL),
-(3, 'Bob Pa',   'Patroly',  'Customer',  1003,  'bensin023@fakemail.com',  '321 Biltmore Cres',  6, 0.0, NULL),
-(4, 'Clent Clark',   'CCerk',  'Customer',  1004,  'sharkattack@fakmail.com',  '10 Seawater St',  9, 4.59, NULL),
-(5, 'Brandon Bark',   'MR Bark',  'Customer',  1005,  'treesman@fakemail.com',  '192 Oak St',  5, 0.0, NULL),
-(6, 'Greg Heffley',   'WhimpyGuy',  'KitchenStaff',  1006, NULL, NULL,0, 0.0, 201),
-(7, 'Alex Rivera',   'ARiveraCash',  'KitchenStaff',  1007,  NULL, NULL, 0, 0.0, 202),
-(8, 'Cindy Block',   'ACindyDC',  'Cashier',  1008,  NULL, NULL, 0, 0.0, 203),
-(9, 'Cash Ear',   'LovesBurgers',  'Cashier',  1009,  NULL, NULL, 0, 0.0, 204),
-(10, 'Man Ajor',   'ClintEastwood',  'Manager',  1010,  NULL, NULL, 0, 0.0, 205),
-(11, 'Bill Bossa',   'Barbie',  'SysAdmin',  1011,  NULL, NULL, 0, 0.0, 206);
+INSERT INTO users (name, username, user_type, email, home_address, loyalty_points_balance, credit_balance) VALUES
+('Jane Doe',  'JDeey',  'Customer', 'janedoe@fakemail.com',  '123 Sesame St',  10, 0.0),
+('George Johnson',   'Georson',  'Customer',  'georgio@fakemail.com',  '223 Rock Ave',  8, 5.0),
+('Bob Pa',   'Patroly',  'Customer',  'bensin023@fakemail.com',  '321 Biltmore Cres',  6, 0.0),
+('Clent Clark',   'CCerk',  'Customer',  'sharkattack@fakmail.com',  '10 Seawater St',  9, 4.59),
+('Brandon Bark',   'MR Bark',  'Customer',  'treesman@fakemail.com',  '192 Oak St',  5, 0.0),
+('Greg Heffley',   'WhimpyGuy',  'KitchenStaff', NULL, NULL,0, 0.0),
+('Alex Rivera',   'ARiveraCash',  'KitchenStaff',  NULL, NULL, 0, 0.0),
+('Cindy Block',   'ACindyDC',  'Cashier',  NULL, NULL, 0, 0.0),
+('Cash Ear',   'LovesBurgers',  'Cashier',  NULL, NULL, 0, 0.0),
+('Man Ajor',   'ClintEastwood',  'Manager',  NULL, NULL, 0, 0.0),
+('Bill Bossa',   'Barbie',  'SysAdmin',  NULL, NULL, 0, 0.0);
 
 INSERT INTO ingredients (name, quantity) VALUES
     ('Bacon', 80),

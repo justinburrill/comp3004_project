@@ -16,7 +16,7 @@ void MainWindow::generate_customer_dashboard() {
     QString customer_info_txt = QString("%1 (%2)\nLoyalty points balance (ID %3): %4\nCredit balance: %5\nEmail: %6\nAddress: %7")
             .arg(customer->name)
             .arg(customer->username)
-            .arg(customer->loyalty_points_id)
+            .arg(customer->id)
             .arg(customer->loyalty_points_balance)
             .arg(format_float(customer->credit_balance))
             .arg(customer->email)

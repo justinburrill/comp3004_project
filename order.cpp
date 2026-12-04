@@ -3,6 +3,7 @@
 #include "order.h"
 #include "user.h"
 #include "mainwindow.h"
+#include "realdatabase.h"
 
 #include <QMainWindow>
 #include <QString>
@@ -33,7 +34,7 @@ QString Order::generate_info_text(bool include_status) {
     if (include_status) {
         out = QString("%5 Order by %1 (ID %2) %3 items: %4")
             .arg(name)
-            .arg(order_id)
+            .arg(id)
             .arg(menu_items.size())
             .arg(orderstatus_to_str(status))
             .arg(ordertype_to_str(type));
@@ -41,7 +42,7 @@ QString Order::generate_info_text(bool include_status) {
     else {
         out = QString("%4 Order by %1 (ID %2) %3 items")
             .arg(name)
-            .arg(order_id)
+            .arg(id)
             .arg(menu_items.size())
             .arg(ordertype_to_str(type));
     }
@@ -59,7 +60,7 @@ QString Order::generate_info_text(bool include_status) {
 QString Order::generate_mini_summary() {
     QString out = QString("(ID %2) %5 Order by %1. %3 items for %6: %4")
         .arg(customer->name)
-        .arg(order_id)
+        .arg(id)
         .arg(menu_items.size())
         .arg(orderstatus_to_str(status))
         .arg(ordertype_to_str(type))
@@ -109,4 +110,9 @@ uint Order::max_loyalty_points_to_apply() {
 void Order::view_details_in_message_box(MainWindow *window) {
     QString text = generate_info_text();
     QMessageBox::information(window, "Order Details", text);
+}
+
+void Order::update_status(OrderStatus new_status) {
+    status = new_status;
+    RealDatabase::updateOrderStatus(id, status);
 }

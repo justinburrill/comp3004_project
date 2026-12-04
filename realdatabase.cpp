@@ -72,20 +72,18 @@ bool RealDatabase::loadUsers() {
     UserDatabase::cleanup();
 
     QSqlQuery query(db);
-    if (!query.exec("SELECT id, name, username, user_type, loyalty_points_id, "
-                    "email, home_address, loyalty_points_balance, credit_balance, staff_id "
+    if (!query.exec("SELECT id, name, username, user_type, "
+                    "email, home_address, loyalty_points_balance, credit_balance "
                     "FROM users ORDER BY id ASC;")) {
         qWarning() << "loadUsers failed:" << query.lastError().text();
         return false;
     }
 
-    uint maxLoyaltyId = 0;
-    uint maxStaffId = 0;
-
     while (query.next()) {
         const QString name = query.value("name").toString();
         const QString username = query.value("username").toString();
         const QString userType = query.value("user_type").toString();
+        const uint id = query.value("id").toUInt();
         User* u = nullptr;
 
         if (userType == "Customer") {
@@ -93,36 +91,20 @@ bool RealDatabase::loadUsers() {
             const QString homeAddress = query.value("home_address").toString();
             const uint pointsBalance = query.value("loyalty_points_balance").toUInt();
             const float creditBalance = query.value("credit_balance").toFloat();
-            const uint loyaltyId = query.value("loyalty_points_id").toUInt();
 
-            CustomerUser* customer = new CustomerUser(name, username, email, homeAddress, pointsBalance, creditBalance);
-            customer->loyalty_points_id = loyaltyId;
-            u = customer;
-            maxLoyaltyId = std::max(maxLoyaltyId, loyaltyId);
+            u = new CustomerUser(id, name, username, email, homeAddress, pointsBalance, creditBalance);
         }
         else if (userType == "KitchenStaff") {
-            KitchenStaffUser* staff = new KitchenStaffUser(name, username);
-            staff->staff_id = query.value("staff_id").toUInt();
-            u = staff;
-            maxStaffId = std::max(maxStaffId, staff->staff_id);
+            u = new KitchenStaffUser(id, name, username);
         }
         else if (userType == "Cashier") {
-            CashierStaffUser* staff = new CashierStaffUser(name, username);
-            staff->staff_id = query.value("staff_id").toUInt();
-            u = staff;
-            maxStaffId = std::max(maxStaffId, staff->staff_id);
+            u = new CashierStaffUser(id, name, username);
         }
         else if (userType == "Manager") {
-            ManagerStaffUser* staff = new ManagerStaffUser(name, username);
-            staff->staff_id = query.value("staff_id").toUInt();
-            u = staff;
-            maxStaffId = std::max(maxStaffId, staff->staff_id);
+            u = new ManagerStaffUser(id, name, username);
         }
         else if (userType == "SysAdmin") {
-            SysAdminStaffUser* staff = new SysAdminStaffUser(name, username);
-            staff->staff_id = query.value("staff_id").toUInt();
-            u = staff;
-            maxStaffId = std::max(maxStaffId, staff->staff_id);
+            u = new SysAdminStaffUser(id, name, username);
         }
         else {
             qWarning() << "Unknown user_type:" << userType;
@@ -134,8 +116,6 @@ bool RealDatabase::loadUsers() {
         }
     }
 
-    CustomerUser::current_loyalty_points_id = maxLoyaltyId + 1;
-    StaffUser::current_staff_id = maxStaffId + 1;
     return true;
 }
 
@@ -308,8 +288,7 @@ bool RealDatabase::loadOrders() {
             status = OrderStatus::Cancelled;
         }
 
-        Order* order = new Order(customer, itemsByOrderId.value(orderId), orderType, pointsUsed, creditUsed);
-        order->order_id = orderId;
+        Order* order = new Order(orderId, customer, itemsByOrderId.value(orderId), orderType, pointsUsed, creditUsed);
         order->status = status;
 
         if (status == OrderStatus::InProgress) {
@@ -321,6 +300,13 @@ bool RealDatabase::loadOrders() {
         maxOrderId = std::max(maxOrderId, orderId);
     }
 
-    Order::current_order_id = maxOrderId + 1;
     return true;
+}
+
+bool RealDatabase::storeOrder(Order* order) {
+    // TODO:
+}
+
+bool RealDatabase::updateOrderStatus(uint id, OrderStatus status) {
+    // TODO:
 }

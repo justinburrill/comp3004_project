@@ -12,7 +12,7 @@
 MainWindow::MainWindow(QWidget *parent)
     : QMainWindow(parent)
     , ui(new Ui::MainWindow)
-    , temp_order(nullptr, QList<MenuItem*>(), OrderType::Online, 0, 0.0f)
+    , temp_order(0, nullptr, QList<MenuItem*>(), OrderType::Online, 0, 0.0f)
 {
     ui->setupUi(this);
     ui->stackedWidget->setCurrentIndex(0); // start on login page

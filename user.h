@@ -9,11 +9,12 @@ QString usertype_to_str(UserType type);
 
 class User {
 public:
+    uint id;
     QString name;
     QString username;
 
-    User(QString name, QString username)
-        : name(name), username(username)
+    User(uint id, QString name, QString username)
+        : id(id), name(name), username(username)
     {}
 
     virtual UserType get_type() const = 0;
@@ -24,25 +25,19 @@ public:
 };
 
 class CustomerUser : public User {
-private:
-    // TODO: should be auto incremented by the SQL database, shouldn't be handled here
-    static uint current_loyalty_points_id; // auto-increment
 public:
     friend class RealDatabase;
     QString email;
     QString home_address;
-    uint loyalty_points_id;
     uint loyalty_points_balance;
     float credit_balance;
 
-    CustomerUser(QString name, QString username, QString email, QString home_address, uint loyalty_points_balance = 0, float credit_balance = 0.0f)
-        : User(name, username),
+    CustomerUser(uint id, QString name, QString username, QString email, QString home_address, uint loyalty_points_balance = 0, float credit_balance = 0.0f)
+        : User(id, name, username),
           email(email), home_address(home_address),
-          loyalty_points_id(current_loyalty_points_id),
           loyalty_points_balance(loyalty_points_balance),
           credit_balance(credit_balance)
     {
-        current_loyalty_points_id++; // increment for next customer
     }
 
     UserType get_type() const {
@@ -55,20 +50,15 @@ public:
 
 class StaffUser : public User {
 private:
-    static uint current_staff_id; // auto-increment
 public:
-    uint staff_id;
     friend class RealDatabase;
-    StaffUser(QString name, QString username) : User(name, username), staff_id(current_staff_id) {
-        // increment for next staff member
-        current_staff_id++;
-    }
+    StaffUser(uint id, QString name, QString username) : User(id, name, username) {}
 
 };
 
 class KitchenStaffUser : public StaffUser {
 public:
-    KitchenStaffUser(QString name, QString username) : StaffUser(name, username) {}
+    KitchenStaffUser(uint id, QString name, QString username) : StaffUser(id, name, username) {}
 
     UserType get_type() const {
         return UserType::KitchenStaff;
@@ -77,7 +67,7 @@ public:
 
 class CashierStaffUser : public StaffUser {
 public:
-    CashierStaffUser(QString name, QString username) : StaffUser(name, username) {}
+    CashierStaffUser(uint id, QString name, QString username) : StaffUser(id, name, username) {}
 
     UserType get_type() const {
         return UserType::Cashier;
@@ -86,7 +76,7 @@ public:
 
 class ManagerStaffUser : public StaffUser {
 public:
-    ManagerStaffUser(QString name, QString username) : StaffUser(name, username) {}
+    ManagerStaffUser(uint id, QString name, QString username) : StaffUser(id, name, username) {}
 
     UserType get_type() const {
         return UserType::Manager;
@@ -95,7 +85,7 @@ public:
 
 class SysAdminStaffUser : public StaffUser {
 public:
-    SysAdminStaffUser(QString name, QString username) : StaffUser(name, username) {}
+    SysAdminStaffUser(uint id, QString name, QString username) : StaffUser(id, name, username) {}
 
     UserType get_type() const {
         return UserType::SysAdmin;

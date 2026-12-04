@@ -36,8 +36,7 @@ void MainWindow::generate_cashier_dashboard() {
 
         QPushButton* pickup_button = new QPushButton("Mark as Picked Up", this);
         connect(pickup_button, &QPushButton::clicked, this, [this, order]() {
-            order->status = OrderStatus::PickedUp;
-            //TODO: database update status to pickedup
+            order->update_status(OrderStatus::PickedUp);
             generate_cashier_dashboard();
         });
         ui->cashier_orders_layout->addWidget(pickup_button);

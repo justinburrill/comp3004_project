@@ -5,12 +5,10 @@ CREATE TABLE IF NOT EXISTS users (
 	name TEXT NOT NULL,
 	username TEXT NOT NULL UNIQUE,
 	user_type TEXT NOT NULL CHECK (user_type IN ('Customer', 'KitchenStaff', 'Cashier', 'Manager', 'SysAdmin')),
-	loyalty_points_id INTEGER UNIQUE,
 	email TEXT,
 	home_address TEXT,
 	loyalty_points_balance INTEGER NOT NULL DEFAULT 0,
-	credit_balance REAL NOT NULL DEFAULT 0.0,
-	staff_id INTEGER UNIQUE
+	credit_balance REAL NOT NULL DEFAULT 0.0
 );
 
 CREATE TABLE IF NOT EXISTS menu_items (

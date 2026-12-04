@@ -22,12 +22,9 @@ QString ordertype_to_str(OrderType type);
 QString orderstatus_to_str(OrderStatus type);
 
 class Order {
-private:
-    static uint current_order_id;
-
 public:
     friend class RealDatabase;
-    uint order_id;
+    uint id;
     CustomerUser* customer;
     QList<MenuItem*> menu_items;
     OrderType type;
@@ -35,15 +32,14 @@ public:
     uint loyalty_points_used;
     float credit_used;
 
-    Order(CustomerUser* customer, QList<MenuItem*> menu_items, OrderType type, uint points_used = 0, float credit_used = 0.0f)
-        : order_id(current_order_id), customer(customer), menu_items(menu_items), type(type), status(OrderStatus::InProgress), loyalty_points_used(points_used), credit_used(credit_used)
+    Order(uint id, CustomerUser* customer, QList<MenuItem*> menu_items, OrderType type, uint points_used = 0, float credit_used = 0.0f)
+        : id(id), customer(customer), menu_items(menu_items), type(type), status(OrderStatus::InProgress), loyalty_points_used(points_used), credit_used(credit_used)
     {
-        current_order_id++; // increment for next order
     }
 
     // copy constructor
     Order(const Order& order)
-        : order_id(current_order_id),
+        : id(order.id),
           customer(order.customer),
           menu_items(order.menu_items),
           type(order.type),
@@ -51,7 +47,6 @@ public:
           loyalty_points_used(order.loyalty_points_used),
           credit_used(order.credit_used)
     {
-        current_order_id++;
     }
 
     QString generate_info_text(bool include_status = true);
@@ -67,6 +62,7 @@ public:
     // most amount of loyalty points that can be applied to an order
     uint max_loyalty_points_to_apply();
     void view_details_in_message_box(MainWindow *window);
+    void update_status(OrderStatus new_status);
 };
 
 
