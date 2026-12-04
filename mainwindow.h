@@ -7,6 +7,9 @@
 #include "menuitem.h"
 #include "order.h"
 
+// forward declaration
+class Order;
+
 QT_BEGIN_NAMESPACE
 namespace Ui { class MainWindow; }
 QT_END_NAMESPACE

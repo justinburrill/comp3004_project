@@ -41,19 +41,22 @@ void MainWindow::generate_customer_dashboard() {
 
     QList<Order*> orders = OrderQueue::get_order_history_for_customer(customer);
 
-    // TODO:  fix
-    /*
     if (orders.empty()) {
         QLabel *empty_label = new QLabel("No orders in history.", this);
         ui->order_history_content->addWidget(empty_label);
     }
     else {
         for (Order *order : orders) {
-            QLabel *order_label = new QLabel(order->generate_info_text(), this);
+            QLabel *order_label = new QLabel(order->generate_mini_summary(), this);
+            QPushButton* details_button = new QPushButton();
+            details_button->setText("View details");
+            connect(details_button, &QPushButton::clicked, this, [order, this] {
+                order->view_details_in_message_box(this);
+            });
             ui->order_history_content->addWidget(order_label);
+            ui->order_history_content->addWidget(details_button);
         }
     }
-    */
 }
 
 void MainWindow::switch_to_menu() {

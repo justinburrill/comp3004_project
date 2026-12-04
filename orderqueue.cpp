@@ -57,9 +57,15 @@ QList<Order*>OrderQueue::get_ready_for_pickup_orders(){
 
 QList<Order*> OrderQueue::get_order_history_for_customer(CustomerUser* customer) {
     QList<Order*> out = QList<Order*>();
-    for (Order *order : get_order_history()) {
+    int max = 5; // show only 5
+    QList<Order*> orders = get_order_history();
+    QList<Order*>::const_iterator i = orders.constEnd();
+    while (i != orders.constBegin() && max) {
+        --i; // decrement first because constend is off the end
+        Order* order = *i;
         if (*order->customer == *customer) {
             out.push_back(order);
+            max--;
         }
     }
     return out;

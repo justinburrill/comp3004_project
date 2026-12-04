@@ -23,4 +23,5 @@ public:
     static QList<Order*> get_order_history_for_customer(CustomerUser* customer);
     static void cleanup();
 };
+
 #endif // ORDERQUEUE_H

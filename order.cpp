@@ -1,6 +1,12 @@
-#include "order.h"
-#include "menuitem.h"
 #include "math.h"
+#include "menuitem.h"
+#include "order.h"
+#include "user.h"
+#include "mainwindow.h"
+
+#include <QMainWindow>
+#include <QString>
+#include <QMessageBox>
 
 QString ordertype_to_str(OrderType type) {
     static const QString type_names[] = {
@@ -50,6 +56,17 @@ QString Order::generate_info_text(bool include_status) {
     return out;
 }
 
+QString Order::generate_mini_summary() {
+    QString out = QString("(ID %2) %5 Order by %1. %3 items for %6: %4")
+        .arg(customer->name)
+        .arg(order_id)
+        .arg(menu_items.size())
+        .arg(orderstatus_to_str(status))
+        .arg(ordertype_to_str(type))
+        .arg(format_float(total_cost()));
+    return out;
+}
+
 float Order::total_cost() {
     return subtotal_cost() * TAX_RATE;
 }
@@ -87,4 +104,9 @@ void Order::reset() {
 
 uint Order::max_loyalty_points_to_apply() {
     return 0.5 * subtotal_cost();
+}
+
+void Order::view_details_in_message_box(MainWindow *window) {
+    QString text = generate_info_text();
+    QMessageBox::information(window, "Order Details", text);
 }

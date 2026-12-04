@@ -1,9 +1,15 @@
 #ifndef ORDER_H
 #define ORDER_H
 
-#include "user.h"
-#include "menuitem.h"
 
+
+#include "math.h"
+#include "menuitem.h"
+#include "user.h"
+
+class MainWindow;
+
+#include <QString>
 
 const float TAX_RATE = 1.15;
 
@@ -49,6 +55,7 @@ public:
     }
 
     QString generate_info_text(bool include_status = true);
+    QString generate_mini_summary();
     float subtotal_cost();
     // after taxes
     float total_cost();
@@ -59,6 +66,7 @@ public:
     void reset();
     // most amount of loyalty points that can be applied to an order
     uint max_loyalty_points_to_apply();
+    void view_details_in_message_box(MainWindow *window);
 };
 
 
