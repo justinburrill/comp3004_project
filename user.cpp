@@ -25,11 +25,11 @@ QList<User*> UserDatabaseInterface::get_users() {
 
 
 void CustomerUser::edit_loyalty_points(int amount) {
-    // TODO: fix to work with SQL
     loyalty_points_balance += amount;
+    (void) RealDatabase::updateCustomerPointBalance(this, amount);
 }
 
 void CustomerUser::edit_credit(float amount) {
-    // TODO: fix to work with SQL
     credit_balance += amount;
+    (void) RealDatabase::updateCustomerCreditBalance(this, amount);
 }

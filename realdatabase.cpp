@@ -257,7 +257,6 @@ bool RealDatabase::loadOrders() {
         return false;
     }
 
-    uint maxOrderId = 0;
 
     while (orderQuery.next()) {
         const uint orderId = orderQuery.value("order_id").toUInt();
@@ -297,16 +296,50 @@ bool RealDatabase::loadOrders() {
         else {
             OrderQueue::order_history.append(order);
         }
-        maxOrderId = std::max(maxOrderId, orderId);
     }
 
     return true;
 }
 
 bool RealDatabase::storeOrder(Order* order) {
-    // TODO:
+    // TODO: put new order in database
 }
 
-bool RealDatabase::updateOrderStatus(uint id, OrderStatus status) {
-    // TODO:
+bool RealDatabase::updateOrderStatus(uint order_id, OrderStatus status) {
+    QSqlDatabase db = database();
+    QSqlQuery query(db);
+    QString qtext = QString("UPDATE orders SET status = %1 WHERE id = %2;")
+            .arg(orderstatus_to_str(status))
+            .arg(order_id);
+    bool rc = query.exec(qtext);
+    if (!rc) {
+        qWarning() << "Error updating order status" << query.lastError();
+    }
+    return rc;
+}
+
+bool RealDatabase::updateCustomerCreditBalance(CustomerUser* customer, float amount) {
+    QSqlDatabase db = database();
+    QSqlQuery query(db);
+    QString qtext = QString("UPDATE users SET credit_balance = credit_balance + %1 WHERE id = %2;")
+            .arg(amount)
+            .arg(customer->id);
+    bool rc = query.exec(qtext);
+    if (!rc) {
+        qWarning() << "Error updating credit balance: " << query.lastError();
+    }
+    return rc;
+}
+
+bool RealDatabase::updateCustomerPointBalance(CustomerUser* customer, uint amount) {
+    QSqlDatabase db = database();
+    QSqlQuery query(db);
+    QString qtext = QString("UPDATE users SET loyalty_points_balance = loyalty_points_balance + %1 WHERE id = %2;")
+            .arg(amount)
+            .arg(customer->id);
+    bool rc = query.exec(qtext);
+    if (!rc) {
+        qWarning() << "Error updating loyalty point balance: " << query.lastError();
+    }
+    return rc;
 }

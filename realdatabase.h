@@ -43,6 +43,8 @@ public:
     // store data in database
     static bool storeOrder(Order* order);
     static bool updateOrderStatus(uint id, OrderStatus status);
+    static bool updateCustomerCreditBalance(CustomerUser* customer, float amount);
+    static bool updateCustomerPointBalance(CustomerUser* customer, uint amount);
 };
 
 #endif // REALDATABASE_H

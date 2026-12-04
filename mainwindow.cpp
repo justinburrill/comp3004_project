@@ -12,6 +12,7 @@
 MainWindow::MainWindow(QWidget *parent)
     : QMainWindow(parent)
     , ui(new Ui::MainWindow)
+    // TODO: get ID from database? when cancelled, shows as ID 0
     , temp_order(0, nullptr, QList<MenuItem*>(), OrderType::Online, 0, 0.0f)
 {
     ui->setupUi(this);
